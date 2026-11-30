@@ -257,7 +257,7 @@
 					return;
 				}
 				el.innerHTML =
-					'<a href="https://www.goatcounter.com/" target="_blank" rel="noopener" style="text-decoration:none;">' +
+					'<a href="https://godius-charactersimulator.goatcounter.com/" target="_blank" rel="noopener" style="text-decoration:none;">' +
 					'<span class="gc-badge"><span class="gc-label">visitors</span>' +
 					'<span class="gc-value">' +
 					views +
@@ -273,7 +273,7 @@
 
 				// counter JSON API から直接値を取得する
 				// (type:"html" はクロスオリジン iframe になるため JS から値を読めない)
-				fetch("https://kttfox.goatcounter.com/counter/" + encodeURIComponent(gcPath) + ".json")
+				fetch("https://godius-charactersimulator.goatcounter.com/counter/" + encodeURIComponent(gcPath) + ".json")
 					.then(function (r) {
 						return r.json();
 					})
@@ -286,7 +286,7 @@
 			}
 			showCounter();
 		</script>
-		<script data-goatcounter="https://kttFox.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+		<script data-goatcounter="https://godius-charactersimulator.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 	</head>
 
 	<body
