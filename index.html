@@ -30,7 +30,7 @@
 			}
 		</script>
 		<script>
-			var APP_VERSION = "v2.0.2";
+			var APP_VERSION = "v2.0.3";
 		</script>
 		<!-- iOS Safari が計算結果の数字を電話番号と誤認してリンク化するのを防ぐ -->
 		<meta name="format-detection" content="telephone=no" />
@@ -336,7 +336,7 @@
 									>■Godius Eternal War キャラクターシミュレーター <span id="version"></span>
 									<span id="updatecontainer"></span
 								></span>
-								<span><input type="button" name="share" value="共有URL" onclick="CreateShareUrl()" /></span>
+								<span><input type="button" name="share" value="共有URL" onclick="CreateShareUrl()" /><label class="autosavelabel" style="margin-left:0" title="アドレスバーのURLにキャラ状態のパラメータを表示します"><input type="checkbox" id="hideurlparam" onchange="ToggleHideUrlParam()" />表示</label></span>
 								<span id="counter"></span>
 							</div>
 							<div class="main">

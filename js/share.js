@@ -76,10 +76,24 @@ var SHARE_COSTUME_RATE = 5;
 function InitShare()
 {
 	//	URLからの復元
-	LoadFromUrl();
+	//	※URLにパラメータがない場合は、非表示中に退避した状態から復元する（F5対策）
+	if( LoadFromUrlText( location.href ) == false ){
+		try {
+			var Saved = sessionStorage.getItem( HideUrlParamSessionKey );
+			if( Saved ){
+				LoadFromUrlText( "#d=" + Saved );
+			}
+		} catch( e ) {
+			;
+		}
+	}
 
 	//	初期化完了（以降のURL書き換えを許可）
 	ShareInitialized = true;
+
+	//	URLパラメータ非表示設定の反映
+	InitHideUrlParam();
+	UpdateShareUrl();
 }
 //------------------------------------------------------------------------------
 //	関数名		：	現職業スキル名取得処理
@@ -255,11 +269,82 @@ function UpdateShareUrl()
 		return;
 	}
 
+	//	URLパラメータ非表示の場合はハッシュ部を消去する
+	if( IsHideUrlParam() ){
+		//	F5で消えないよう、現在の状態を sessionStorage へ退避する
+		try {
+			sessionStorage.setItem( HideUrlParamSessionKey, BuildSharePairs().join( "," ) );
+		} catch( e ) {
+			;
+		}
+		if( history.replaceState ){
+			history.replaceState( null, "", location.pathname + location.search );
+		}
+		return;
+	}
+
+	try {
+		sessionStorage.removeItem( HideUrlParamSessionKey );
+	} catch( e ) {
+		;
+	}
+
 	var Hash = "#d=" + BuildSharePairs().join( "," );
 	if( history.replaceState ){
 		history.replaceState( null, "", location.pathname + location.search + Hash );
 	} else {
 		location.hash = Hash.substr( 1 );
+	}
+}
+//------------------------------------------------------------------------------
+//	URLパラメータ非表示設定
+//------------------------------------------------------------------------------
+var HideUrlParamKey = "godichara_hideurlparam";	//	URLパラメータ非表示設定保存キー
+var HideUrlParamSessionKey = "godichara_hiddenstate";	//	非表示中の状態退避キー（sessionStorage）
+
+//------------------------------------------------------------------------------
+//	関数名		：	URLパラメータ非表示設定取得処理
+//	戻り値		：	true：非表示／false：表示
+//------------------------------------------------------------------------------
+function IsHideUrlParam()
+{
+	try {
+		return ( localStorage.getItem( HideUrlParamKey ) == "1" );
+	} catch( e ) {
+		return false;
+	}
+}
+//------------------------------------------------------------------------------
+//	関数名		：	URLパラメータ非表示切り替え処理
+//	機能説明	：	チェックボックスの状態を保存し、アドレスバーへ反映する。
+//------------------------------------------------------------------------------
+function ToggleHideUrlParam()
+{
+	var Check = document.getElementById( "hideurlparam" );
+	if( !Check ){
+		return;
+	}
+	try {
+		if( !Check.checked ){
+			localStorage.setItem( HideUrlParamKey, "1" );
+		} else {
+			localStorage.removeItem( HideUrlParamKey );
+		}
+	} catch( e ) {
+		;
+	}
+	UpdateShareUrl();
+}
+//------------------------------------------------------------------------------
+//	関数名		：	URLパラメータ非表示初期化処理
+//	機能説明	：	保存された設定をチェックボックスへ反映する。
+//	備考		：	InitShare から呼び出す。
+//------------------------------------------------------------------------------
+function InitHideUrlParam()
+{
+	var Check = document.getElementById( "hideurlparam" );
+	if( Check ){
+		Check.checked = !IsHideUrlParam();
 	}
 }
 //------------------------------------------------------------------------------
